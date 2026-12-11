@@ -6,7 +6,49 @@ EditorBuildSettings:
   serializedVersion: 2
   m_Scenes:
   - enabled: 1
-    path: Assets/Scenes/SampleScene.unity
-    guid: 2cda990e2423bbf4892e6590ba056729
+    path: Assets/Scenes/SplashScreen.unity
+    guid: 5176e0499d1fe58478dbb94a39b0ee03
+  - enabled: 1
+    path: Assets/Scenes/MainMenu.unity
+    guid: ed87bb94843e68b4d96b9480a254c9f7
+  - enabled: 1
+    path: Assets/Scenes/FloorG.unity
+    guid: 551ab66ae5ff7114091c00e17a0577d6
+  - enabled: 1
+    path: Assets/Scenes/Floor1.unity
+    guid: e086ec11ea294b247aa41080f78e4e16
+  - enabled: 1
+    path: Assets/Scenes/Floor2.unity
+    guid: d18b028df91b67c4797f3612fe7be191
+  - enabled: 1
+    path: Assets/Scenes/Floor3.unity
+    guid: 79081c4bd300fcc42a0f4e6500a1984d
+  - enabled: 1
+    path: Assets/Scenes/Floor4.unity
+    guid: e9e8c96d132b01f48bff3299e536e573
+  - enabled: 1
+    path: Assets/Scenes/Floor5.unity
+    guid: 4a3102042f4fd4040a56bf15573f2cd6
+  - enabled: 1
+    path: Assets/Scenes/Floor6.unity
+    guid: 5c4e19af019000640bbf262c0548c003
+  - enabled: 1
+    path: Assets/Scenes/Floor7.unity
+    guid: ee72abfbdd25797439caf3d0f3dbd679
+  - enabled: 1
+    path: Assets/Scenes/Floor8.unity
+    guid: 5da84582ae191fa4ebada75472779a17
+  - enabled: 1
+    path: Assets/Scenes/Floor9.unity
+    guid: 66abff8d0ba324e4babc761039770a7d
+  - enabled: 1
+    path: Assets/Scenes/Floor10.unity
+    guid: f2d33abbba719494cbe30696760c3532
+  - enabled: 1
+    path: Assets/Scenes/Floor11.unity
+    guid: da74dcd49d2c9b843bc4db0cde8986fb
+  - enabled: 1
+    path: Assets/Scenes/Credits.unity
+    guid: 934d59a8e63bbd341beb256e4c0760af
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 3590b91b4603b465dbb4216d601bff33, type: 3}
