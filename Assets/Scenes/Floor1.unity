@@ -2492,7 +2492,6 @@ RectTransform:
   - {fileID: 1326747197}
   - {fileID: 2077963995}
   - {fileID: 413678867}
-  - {fileID: 2117952881}
   - {fileID: 306813874}
   - {fileID: 324005307}
   - {fileID: 1675890424}
@@ -2505,13 +2504,14 @@ RectTransform:
   - {fileID: 736309270}
   - {fileID: 603659585}
   - {fileID: 1806106925}
-  - {fileID: 54265738}
-  - {fileID: 1536170647}
   - {fileID: 2027605039}
   - {fileID: 1745486177}
   - {fileID: 1413901310}
+  - {fileID: 2117952881}
   - {fileID: 525394755}
   - {fileID: 422885510}
+  - {fileID: 54265738}
+  - {fileID: 1536170647}
   - {fileID: 2006123437}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -3823,7 +3823,7 @@ MonoBehaviour:
   m_textAlignment: 65535
   m_characterSpacing: 0
   m_characterHorizontalScale: 1
-  m_wordSpacing: 0
+  m_wordSpacing: 15
   m_lineSpacing: 0
   m_lineSpacingMax: 0
   m_paragraphSpacing: 0
@@ -5171,7 +5171,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.RawImage
   m_Material: {fileID: 0}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
-  m_RaycastTarget: 1
+  m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
   m_OnCullStateChanged:

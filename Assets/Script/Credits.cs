@@ -6,9 +6,11 @@ using UnityEngine.SceneManagement;
 public class Credits : MonoBehaviour
 {
     [SerializeField] AudioSource MainMenu;
-    
+
     [SerializeField] GameObject fadeIn;
 
+    [SerializeField] int Beat;
+    
     Coroutine creditsRoutine;
 
     void Start()
@@ -19,7 +21,8 @@ public class Credits : MonoBehaviour
 
     void Update()
     {
-        if (PlayerPrefs.GetInt("Beaten", 0) == 1)
+        Beat = PlayerPrefs.GetInt("Beaten");
+        if (Beat == 1)
         {
             if ((Keyboard.current != null && Keyboard.current.spaceKey.wasPressedThisFrame) ||
                 (Mouse.current != null && Mouse.current.leftButton.wasPressedThisFrame))

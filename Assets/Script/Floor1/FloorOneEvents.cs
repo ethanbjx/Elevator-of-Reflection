@@ -74,7 +74,7 @@ public class FloorOneEvents : MonoBehaviour
 
     void Start()
     {
-        PlayerPrefs.SetInt("LoadState", 3);
+        PlayerPrefs.SetInt("LoadState", 2);
         PlayerPrefs.SetInt("Karma", 0);
         PlayerPrefs.Save();
         Nothing();

@@ -29,6 +29,7 @@ public class FloorThreeEvents : MonoBehaviour
     [SerializeField] GameObject emmaFaceless;
     [SerializeField] GameObject emmaWorried;
     [SerializeField] GameObject emmaDistorted;
+    [SerializeField] GameObject emmaDistortedJump;
     [SerializeField] GameObject emmaNuetral;
     [SerializeField] GameObject emmaMouthless;
     [SerializeField] GameObject johnnyCrying;
@@ -49,23 +50,36 @@ public class FloorThreeEvents : MonoBehaviour
     [SerializeField] GameObject brandon;
     [SerializeField] GameObject mainTextObject;
     [SerializeField] GameObject elevator;
+    [SerializeField] GameObject elevator2;
     [SerializeField] GameObject livingRoom;
     [SerializeField] GameObject grateClose;
     [SerializeField] GameObject grate;
     [SerializeField] GameObject grateOpen;
+    [SerializeField] GameObject grateClose2;
+    [SerializeField] GameObject grate2;
+    [SerializeField] GameObject grateOpen2;
     [SerializeField] GameObject lever;
     [SerializeField] GameObject popUpBox;
+    [SerializeField] GameObject popUpBox2;
     [SerializeField] GameObject optionA;
     [SerializeField] GameObject optionAText;
     [SerializeField] GameObject optionB;
     [SerializeField] GameObject optionBText;
     [SerializeField] GameObject quizA;
+    [SerializeField] GameObject quizAYes;
+    [SerializeField] GameObject quizANo;
     [SerializeField] GameObject quizAText;
     [SerializeField] GameObject quizB;
+    [SerializeField] GameObject quizBYes;
+    [SerializeField] GameObject quizBNo;
     [SerializeField] GameObject quizBText;
     [SerializeField] GameObject quizC;
+    [SerializeField] GameObject quizCYes;
+    [SerializeField] GameObject quizCNo;
     [SerializeField] GameObject quizCText;
     [SerializeField] GameObject quizD;
+    [SerializeField] GameObject quizDYes;
+    [SerializeField] GameObject quizDNo;
     [SerializeField] GameObject quizDText;
     [SerializeField] GameObject quizQuestion1;
     [SerializeField] GameObject quizQuestion2;
@@ -78,8 +92,8 @@ public class FloorThreeEvents : MonoBehaviour
     [SerializeField] GameObject quizQuestion9;
     [SerializeField] GameObject quizQuestion10;
     [SerializeField] GameObject quizQuestion11;
-    [SerializeField] GameObject quizBox;
     [SerializeField] GameObject floorNum;
+    [SerializeField] GameObject floorNum2;
     [SerializeField] GameObject floorText;
     [SerializeField] GameObject redFadeIn;
     [SerializeField] GameObject timer;
@@ -89,6 +103,9 @@ public class FloorThreeEvents : MonoBehaviour
     [SerializeField] GameObject eyeOpen1;
     [SerializeField] GameObject eyeOpen2;
     [SerializeField] GameObject eyeOpen3;
+    [SerializeField] GameObject noClick;
+    [SerializeField] GameObject badEnd;
+    
 
     [SerializeField] AudioSource leverCrank;
     [SerializeField] AudioSource suitcaseSlam;
@@ -120,7 +137,6 @@ public class FloorThreeEvents : MonoBehaviour
     {
         PlayerPrefs.SetInt("LoadState", 4);
         PlayerPrefs.Save();
-
         Nothing();
         grate.SetActive(true);
         elevator.SetActive(true);
@@ -145,8 +161,9 @@ public class FloorThreeEvents : MonoBehaviour
 
     IEnumerator EventStarter()
     {
-        fadeIn.SetActive(false);
         floorNum.SetActive(true);
+        yield return Wait(2);
+        fadeIn.SetActive(false);
         eventPos = 1;
         yield break;
     }
@@ -213,17 +230,18 @@ public class FloorThreeEvents : MonoBehaviour
         ChangeExpression(emmaShocked);
         ChangeName("Emma");
         ChangeText("Thanks but, I don’t really understand…");
-        suitcaseSlam.Play();
         eventPos = 7;
         yield break;
     }
 
     IEnumerator Event7()
     {
-        enableNext = false;
+        eventPos = 0;
         NoCharacters();
-        ChangeName("");
+        NoName();
         ChangeText("(Brandon suddenly feels frustrated, a wave of impatience washes over him. He is suddenly aware of the stuffy, hot suit he is wearing.)");
+        yield return Wait(5);
+        enableNext = false; 
         redFadeIn.SetActive(true);
         ChangeOptionA("\"Educate her\"");
         ChangeOptionB("\"Explain Again\"");
@@ -260,7 +278,7 @@ public class FloorThreeEvents : MonoBehaviour
     IEnumerator Event11()
     {
         NoCharacters();
-        ChangeName("");
+        NoName();
         ChangeText("(Brandon starts feeling anger and frustration. He slaps her across the face.)");
         eventPos = 12;
         yield break;
@@ -287,7 +305,7 @@ public class FloorThreeEvents : MonoBehaviour
     IEnumerator Event14()
     {
         NoCharacters();
-        ChangeName("");
+        NoName();
         ChangeText("(Brandon is about to head to his room. Emma suddenly speaks again.)");
         eventPos = 15;
         yield break;
@@ -306,15 +324,12 @@ public class FloorThreeEvents : MonoBehaviour
     IEnumerator Event16()
     {
         NoCharacters();
-        ChangeName("");
+        NoName();
         ChangeText("(Brandon suddenly feels pain on his right cheek. His eyes blur and theres heavy feeling in his chest. The feeling of fear clouds his brain.)");
-
         yield return Wait(5);
-
         eyeClose.SetActive(true);
-
         yield return Wait(1);
-
+        arrow.SetActive(true);
         eventPos = 17;
         yield break;
     }
@@ -346,7 +361,7 @@ public class FloorThreeEvents : MonoBehaviour
     {
         NoCharacters();
         elevator.SetActive(true);
-        ChangeName("");
+        NoName();
         ChangeText("(The pain stops. Brandon returns to the elevator.)");
         eventPos = 20;
         yield break;
@@ -354,135 +369,127 @@ public class FloorThreeEvents : MonoBehaviour
 
     IEnumerator Event20()
     {
-        ChangeExpression(emmaMouthless);
+        ChangeExpression(emmaDistortedJump);
         grateClose.SetActive(true);
         grateSound.Play();
 
         yield return Wait(5);
 
-        ChangeName("");
+        NoName();
         ChangeText("(When Brandon closes the doors Emma is standing outside. He can see her through the grid.)");
         eventPos = 39;
         yield break;
     }
 
+
     IEnumerator Event21()
     {
-        ChangeExpression(brandon);
-        ChangeName("Brandon");
-        ChangeText("This is simple math.");
+        NoCharacters();
+        NoName();
+        ChangeText("(Brandon continues to explain each question one by one to Emma.)");
         eventPos = 22;
         yield break;
     }
 
     IEnumerator Event22()
     {
-        NoCharacters();
-        ChangeName("");
-        ChangeText("(Brandon continues to explain each question one by one to Emma.)");
+        ChangeExpression(emmaSmile);
+        ChangeName("Emma");
+        ChangeText("Is that it?");
         eventPos = 23;
         yield break;
     }
 
     IEnumerator Event23()
     {
-        ChangeExpression(emmaSmile);
-        ChangeName("Emma");
-        ChangeText("Is that it?");
+        ChangeExpression(brandon);
+        ChangeName("Brandon");
+        ChangeText("Yes.");
         eventPos = 24;
         yield break;
     }
 
     IEnumerator Event24()
     {
-        ChangeExpression(brandon);
-        ChangeName("Brandon");
-        ChangeText("Yes.");
+        ChangeExpression(emmaSmile);
+
+        yield return Wait(3);
+
+        NoName();
+        ChangeText("(Emma doesn’t write in her book, she just stands up and smiles at Brandon. )");
         eventPos = 25;
         yield break;
     }
 
     IEnumerator Event25()
     {
-        ChangeExpression(emmaSmile);
-
-        yield return Wait(3);
-
-        ChangeName("");
-        ChangeText("(Emma doesn’t write in her book, she just stands up and smiles at Brandon. )");
+        ChangeName("Emma");
+        ChangeText("Thanks dad. That wasn’t so hard was it?");
         eventPos = 26;
         yield break;
     }
 
     IEnumerator Event26()
     {
-        ChangeName("Emma");
-        ChangeText("Thanks dad. That wasn’t so hard was it?");
+        ChangeExpression(brandon);
+        ChangeName("Brandon");
+        ChangeText("What?");
         eventPos = 27;
         yield break;
     }
 
     IEnumerator Event27()
     {
-        ChangeExpression(brandon);
-        ChangeName("Brandon");
-        ChangeText("What?");
+        NoCharacters();
+        NoName();
+        ChangeText("(Brandon suddenly feels pain on his right cheek. His eyes blur and theres heavy feeling in his chest.)");
         eventPos = 28;
         yield break;
     }
 
     IEnumerator Event28()
     {
-        NoCharacters();
-        ChangeName("");
-        ChangeText("(Brandon suddenly feels pain on his right cheek. His eyes blur and theres heavy feeling in his chest.)");
+        ChangeText("(The feeling of fear clouds his brain. Brandon is confused, he has never felt like this before.)");
         eventPos = 29;
         yield break;
     }
 
     IEnumerator Event29()
     {
-        ChangeText("(The feeling of fear clouds his brain. Brandon is confused, he has never felt like this before.)");
-        eventPos = 29;
+        ChangeExpression(emmaFaceless);
+        NoName();
+        ChangeText("(Brandon is left staring at a faceless Emma.)");
+        eventPos = 30;
         yield break;
     }
 
     IEnumerator Event30()
     {
-        ChangeExpression(emmaFaceless);
-        ChangeName("");
-        ChangeText("(Brandon is left staring at a faceless Emma.)");
+        ChangeName("Emma");
+        ChangeText("You feel that? That is how you would’ve reacted.");
         eventPos = 31;
         yield break;
     }
 
     IEnumerator Event31()
     {
-        ChangeName("Emma");
-        ChangeText("You feel that? That is how you would’ve reacted.");
+        ChangeExpression(emmaFaceless);
+        NoName();
+        ChangeText("Brandon is left staring at a faceless Emma.");
         eventPos = 32;
         yield break;
     }
 
     IEnumerator Event32()
     {
-        ChangeExpression(emmaFaceless);
-        ChangeName("");
-        ChangeText("Brandon is left staring at a faceless Emma.");
+        ChangeExpression(brandon);
+        ChangeName("Brandon");
+        ChangeText(". .");
         eventPos = 33;
         yield break;
     }
 
     IEnumerator Event33()
-    {
-        ChangeExpression(brandon);
-        ChangeName("Brandon");
-        ChangeText(". .");
-        eventPos = 34;
-        yield break;
-    }
-
-    IEnumerator Event34()
     {
         ChangeExpression(emmaFaceless);
         ChangeName("Emma");
@@ -498,78 +505,79 @@ public class FloorThreeEvents : MonoBehaviour
         yield return Wait(1);
 
         eyeOpen.SetActive(false);
+        eventPos = 34;
+        yield break;
+    }
+
+    IEnumerator Event34()
+    {
+        ChangeExpression(emmaFaceless);
+        NoName();
+        ChangeText("Brandon is left staring at a faceless Emma.");
         eventPos = 35;
         yield break;
     }
 
     IEnumerator Event35()
     {
-        ChangeExpression(emmaFaceless);
-        ChangeName("");
-        ChangeText("Brandon is left staring at a faceless Emma.");
+        NoCharacters();
+        NoName();
+        ChangeText("(Brandon is left standing alone, not knowing when Emma dissapeared.)");
         eventPos = 36;
         yield break;
     }
 
     IEnumerator Event36()
     {
+        elevator2.SetActive(true);
         NoCharacters();
-        ChangeName("");
-        ChangeText("(Brandon is left standing alone, not knowing when Emma dissapeared.)");
+        fadeIn.SetActive(true);
+        fadeOut.SetActive(false);
+        NoName();
+        ChangeText("(As Brandon enters the elevator,  he hears Emma's voice echoing.)");
         eventPos = 37;
         yield break;
     }
 
     IEnumerator Event37()
     {
-        elevator.SetActive(true);
-        NoCharacters();
-        fadeIn.SetActive(true);
-        fadeOut.SetActive(false);
-        ChangeName("");
-        ChangeText("(As Brandon enters the elevator,  he hears Emma's voice echoing. )");
+        ChangeName("Emma");
+        ChangeText("Check on Johnny..");
+        grateClose2.SetActive(true);
+        grateSound.Play();
+
+        yield return Wait(5);
+
+        fadeIn.SetActive(false);
         eventPos = 38;
         yield break;
     }
 
     IEnumerator Event38()
     {
-        ChangeName("Emma");
-        ChangeText("Check on Johnny..");
-        grateClose.SetActive(true);
-        grateSound.Play();
-
-        yield return Wait(5);
-
-        fadeIn.SetActive(false);
-        eventPos = 39;
-        yield break;
-    }
-
-    IEnumerator Event39()
-    {
         ChangeText("(Brandon crank the elevator rapidly using lever.)");
-        popUpBox.SetActive(true);
+        popUpBox2.SetActive(true);
         lever.SetActive(true);
         leverCrank.Play();
 
         yield return Wait(11);
 
         lever.SetActive(false);
-        popUpBox.SetActive(false);
+        popUpBox2.SetActive(false);
+        eventPos = 39;
+        yield break;
+    }
+
+    IEnumerator Event39()
+    {
+        NoText();
+        floorNum2.SetActive(true);
+        floorText.SetActive(true);
         eventPos = 40;
         yield break;
     }
 
     IEnumerator Event40()
-    {
-        floorNum.SetActive(true);
-        floorText.SetActive(true);
-        eventPos = 41;
-        yield break;
-    }
-
-    IEnumerator Event41()
     {
         floorText.SetActive(false);
         fadeOut.SetActive(true);
@@ -589,12 +597,12 @@ public class FloorThreeEvents : MonoBehaviour
 
     IEnumerator EventA()
     {
-        enableNext = true;
         ChangeExpression(brandon);
         ChangeName("Brandon");
         ChangeText("Do you have a pea for a brain? Even Johnny could solve this!");
         MinusKarma();
         eventPos = 8;
+        enableNext = true;
         yield break;
     }
 
@@ -608,205 +616,212 @@ public class FloorThreeEvents : MonoBehaviour
 
     IEnumerator EventB()
     {
-        enableNext = true;
-        NoCharacters();
-        ChangeName("");
-        ChangeText("(Lisa is cleaning up the glass shards by hand.)");
-        chug.Play();
+        ChangeExpression(brandon);
+        ChangeName("Brandon");
+        ChangeText("This is simple math.");
         AddKarma();
         eventPos = 21;
+        enableNext = true;
         yield break;
     }
 
     public void QuizASelected()
     {
+        noClick.SetActive(true);
+        StopTimer();
         if (questionNum == 1)
         {
-            QuizNo();
+            StartCoroutine(QuizNoA());
         }
         else if (questionNum == 2)
         {
-            QuizYes();
+            StartCoroutine(QuizYesA());
         }
         else if (questionNum == 3)
         {
-            QuizNo();
+            StartCoroutine(QuizNoA());
         }
         else if (questionNum == 4)
         {
-            QuizYes();
+            StartCoroutine(QuizYesA());
         }
         else if (questionNum == 5)
         {
-            QuizNo();
+            StartCoroutine(QuizNoA());
         }
         else if (questionNum == 6)
         {
-            QuizNo();
+            StartCoroutine(QuizNoA());
         }
         else if (questionNum == 7)
         {
-            QuizNo();
+            StartCoroutine(QuizNoA());
         }
         else if (questionNum == 8)
         {
-            QuizYes();
+            StartCoroutine(QuizYesA());
         }
         else if (questionNum == 9)
         {
-            QuizNo();
+            StartCoroutine(QuizNoA());
         }
         else if (questionNum == 10)
         {
-            QuizNo();
+            StartCoroutine(QuizNoA());
         }
         else if (questionNum == 11)
         {
-            QuizYes();
+            StartCoroutine(QuizNoA());
         }
     }
 
     public void QuizBSelected()
     {
+        noClick.SetActive(true);
+        StopTimer();
         if (questionNum == 1)
         {
-            QuizYes();
+            StartCoroutine(QuizYesB());
         }
         else if (questionNum == 2)
         {
-            QuizNo();
+            StartCoroutine(QuizNoB());
         }
         else if (questionNum == 3)
         {
-            QuizNo();
+            StartCoroutine(QuizNoB());
         }
         else if (questionNum == 4)
         {
-            QuizNo();
+            StartCoroutine(QuizNoB());
         }
         else if (questionNum == 5)
         {
-            QuizNo();
+            StartCoroutine(QuizNoB());
         }
         else if (questionNum == 6)
         {
-            QuizNo();
+            StartCoroutine(QuizNoB());
         }
         else if (questionNum == 7)
         {
-            QuizYes();
+            StartCoroutine(QuizYesB());
         }
         else if (questionNum == 8)
         {
-            QuizNo();
+            StartCoroutine(QuizNoB());
         }
         else if (questionNum == 9)
         {
-            QuizYes();
+            StartCoroutine(QuizNoB());
         }
         else if (questionNum == 10)
         {
-            QuizYes();
+            StartCoroutine(QuizNoB());
         }
         else if (questionNum == 11)
         {
-            QuizNo();
+            StartCoroutine(QuizYesB());
         }
     }
 
     public void QuizCSelected()
     {
+        noClick.SetActive(true);
+        StopTimer();
         if (questionNum == 1)
         {
-            QuizNo();
+            StartCoroutine(QuizNoC());
         }
         else if (questionNum == 2)
         {
-            QuizNo();
+            StartCoroutine(QuizNoC());
         }
         else if (questionNum == 3)
         {
-            QuizNo();
+            StartCoroutine(QuizNoC());
         }
         else if (questionNum == 4)
         {
-            QuizNo();
+            StartCoroutine(QuizNoC());
         }
         else if (questionNum == 5)
         {
-            QuizNo();
+            StartCoroutine(QuizNoC());
         }
         else if (questionNum == 6)
         {
-            QuizYes();
+            StartCoroutine(QuizYesC());
         }
         else if (questionNum == 7)
         {
-            QuizNo();
+            StartCoroutine(QuizNoC());
         }
         else if (questionNum == 8)
         {
-            QuizNo();
+            StartCoroutine(QuizNoC());
         }
         else if (questionNum == 9)
         {
-            QuizNo();
+            StartCoroutine(QuizYesC());
         }
         else if (questionNum == 10)
         {
-            QuizNo();
+            StartCoroutine(QuizYesC());
         }
         else if (questionNum == 11)
         {
-            QuizNo();
+            StartCoroutine(QuizNoC());
         }
     }
 
     public void QuizDSelected()
     {
+        noClick.SetActive(true);
+        StopTimer();
         if (questionNum == 1)
         {
-            QuizNo();
+            StartCoroutine(QuizNoD());
         }
         else if (questionNum == 2)
         {
-            QuizNo();
+            StartCoroutine(QuizNoD());
         }
         else if (questionNum == 3)
         {
-            QuizYes();
+            StartCoroutine(QuizYesD());
         }
         else if (questionNum == 4)
         {
-            QuizNo();
+            StartCoroutine(QuizNoD());
         }
         else if (questionNum == 5)
         {
-            QuizYes();
+            StartCoroutine(QuizYesD());
         }
         else if (questionNum == 6)
         {
-            QuizNo();
+            StartCoroutine(QuizNoD());
         }
         else if (questionNum == 7)
         {
-            QuizNo();
+            StartCoroutine(QuizNoD());
         }
         else if (questionNum == 8)
         {
-            QuizNo();
+            StartCoroutine(QuizNoD());
         }
         else if (questionNum == 9)
         {
-            QuizNo();
+            StartCoroutine(QuizNoD());
         }
         else if (questionNum == 10)
         {
-            QuizNo();
+            StartCoroutine(QuizNoD());
         }
         else if (questionNum == 11)
         {
-            QuizNo();
+            StartCoroutine(QuizNoD());
         }
     }
 
@@ -978,10 +993,6 @@ public class FloorThreeEvents : MonoBehaviour
         {
             StartCoroutine(Event40());
         }
-        else if (eventPos == 41)
-        {
-            StartCoroutine(Event41());
-        }
     }
 
     void ChangeName(string newName)
@@ -1096,6 +1107,7 @@ public class FloorThreeEvents : MonoBehaviour
         emmaDistorted.SetActive(false);
         emmaMouthless.SetActive(false);
         emmaNuetral.SetActive(false);
+        emmaDistortedJump.SetActive(false);
     }
 
     void NoText()
@@ -1115,6 +1127,12 @@ public class FloorThreeEvents : MonoBehaviour
         optionAText.SetActive(false);
         optionB.SetActive(false);
         optionBText.SetActive(false);
+    }
+
+    void NoName()
+    {
+        charBubble.SetActive(false);
+        charName.SetActive(false);
     }
 
     void NoQuiz()
@@ -1139,7 +1157,7 @@ public class FloorThreeEvents : MonoBehaviour
         quizQuestion10.SetActive(false);
         quizQuestion11.SetActive(false);
     }
-void Nothing()
+    void Nothing()
     {
         textBox.SetActive(false);
         textBoxRed.SetActive(false);
@@ -1161,24 +1179,82 @@ void Nothing()
         emmaFaceless.SetActive(false);
         emmaWorried.SetActive(false);
         emmaDistorted.SetActive(false);
+        emmaDistortedJump.SetActive(false);
         emmaNuetral.SetActive(false);
+        emmaMouthless.SetActive(false);
+        johnnyCrying.SetActive(false);
+        johnnySmile.SetActive(false);
+        johnnyFaceless.SetActive(false);
+        johnnyDistorted.SetActive(false);
+        johnnyNuetral.SetActive(false);
+        johnnyMouthless.SetActive(false);
+        tommyShocked.SetActive(false);
+        tommyCrying.SetActive(false);
+        tommySmile.SetActive(false);
+        tommyFaceless.SetActive(false);
+        tommyWorried.SetActive(false);
+        tommyDistorted.SetActive(false);
+        tommyNuetral.SetActive(false);
+        tommyMouthless.SetActive(false);
+        tommyAbused.SetActive(false);
         brandon.SetActive(false);
         mainTextObject.SetActive(false);
         elevator.SetActive(false);
+        elevator2.SetActive(false);
         livingRoom.SetActive(false);
         grateClose.SetActive(false);
         grate.SetActive(false);
         grateOpen.SetActive(false);
+        grateClose2.SetActive(false);
+        grate2.SetActive(false);
+        grateOpen2.SetActive(false);
         lever.SetActive(false);
         popUpBox.SetActive(false);
+        popUpBox2.SetActive(false);
         optionA.SetActive(false);
         optionAText.SetActive(false);
         optionB.SetActive(false);
         optionBText.SetActive(false);
+        quizA.SetActive(false);
+        quizAYes.SetActive(false);
+        quizANo.SetActive(false);
+        quizAText.SetActive(false);
+        quizB.SetActive(false);
+        quizBYes.SetActive(false);
+        quizBNo.SetActive(false);
+        quizBText.SetActive(false);
+        quizC.SetActive(false);
+        quizCYes.SetActive(false);
+        quizCNo.SetActive(false);
+        quizCText.SetActive(false);
+        quizD.SetActive(false);
+        quizDYes.SetActive(false);
+        quizDNo.SetActive(false);
+        quizDText.SetActive(false);
+        quizQuestion1.SetActive(false);
+        quizQuestion2.SetActive(false);
+        quizQuestion3.SetActive(false);
+        quizQuestion4.SetActive(false);
+        quizQuestion5.SetActive(false);
+        quizQuestion6.SetActive(false);
+        quizQuestion7.SetActive(false);
+        quizQuestion8.SetActive(false);
+        quizQuestion9.SetActive(false);
+        quizQuestion10.SetActive(false);
+        quizQuestion11.SetActive(false);
         floorNum.SetActive(false);
+        floorNum2.SetActive(false);
         floorText.SetActive(false);
         redFadeIn.SetActive(false);
         timer.SetActive(false);
+        bedRoom.SetActive(false);
+        eyeOpen.SetActive(false);
+        eyeClose.SetActive(false);
+        eyeOpen1.SetActive(false);
+        eyeOpen2.SetActive(false);
+        eyeOpen3.SetActive(false);
+        noClick.SetActive(false);
+        badEnd.SetActive(false);
     }
 
     IEnumerator Wait(float time)
@@ -1240,12 +1316,13 @@ void Nothing()
 
     void NextQuestion()
     {
+        EventSystem.current.SetSelectedGameObject(null); 
         timer.SetActive(false);
         NoQuiz();
         enableNext = false;
-        quizBox.SetActive(true);
+        noClick.SetActive(false);
 
-        if (questionNum < 12)
+        if (questionNum < 11)
         {
             questionNum++;
 
@@ -1351,21 +1428,100 @@ void Nothing()
         }
         else
         {
-            quizBox.SetActive(false);
+            StopTimer(); 
             timer.SetActive(false);
             StartCoroutine(CheckAnswer());
         }
     }
 
-    void QuizYes()
+    IEnumerator QuizYesA()
     {
+        quizA.SetActive(false);
+        quizAYes.SetActive(true);
+        yield return Wait(2);
+        quizA.SetActive(true);
+        quizAYes.SetActive(false);
         NextQuestion();
         quizCorrect.Play();
         questionCorrect++;
     }
 
-    void QuizNo()
+    IEnumerator QuizYesB()
     {
+        quizB.SetActive(false);
+        quizBYes.SetActive(true);
+        yield return Wait(2);
+        quizB.SetActive(true);
+        quizBYes.SetActive(false);
+        NextQuestion();
+        quizCorrect.Play();
+        questionCorrect++;
+    }
+
+    IEnumerator QuizYesC()
+    {
+        quizC.SetActive(false);
+        quizCYes.SetActive(true);
+        yield return Wait(2);
+        quizC.SetActive(true);
+        quizCYes.SetActive(false);
+        NextQuestion();
+        quizCorrect.Play();
+        questionCorrect++;
+    }
+
+    IEnumerator QuizYesD()
+    {
+        quizD.SetActive(false);
+        quizDYes.SetActive(true);
+        yield return Wait(2);
+        quizD.SetActive(true);
+        quizDYes.SetActive(false);
+        NextQuestion();
+        quizCorrect.Play();
+        questionCorrect++;
+    }
+
+    IEnumerator QuizNoA()
+    {
+        quizA.SetActive(false);
+        quizANo.SetActive(true);
+        yield return Wait(2);
+        quizA.SetActive(true);
+        quizANo.SetActive(false);
+        NextQuestion();
+        quizWrong.Play();
+    }
+    
+    IEnumerator QuizNoB()
+    {
+        quizB.SetActive(false);
+        quizBNo.SetActive(true);
+        yield return Wait(2);
+        quizB.SetActive(true);
+        quizBNo.SetActive(false);
+        NextQuestion();
+        quizWrong.Play();
+    }
+
+    IEnumerator QuizNoC()
+    {
+        quizC.SetActive(false);
+        quizCNo.SetActive(true);
+        yield return Wait(2);
+        quizC.SetActive(true);
+        quizCNo.SetActive(false);
+        NextQuestion();
+        quizWrong.Play();
+    }
+
+    IEnumerator QuizNoD()
+    {
+        quizD.SetActive(false);
+        quizDNo.SetActive(true);
+        yield return Wait(2);
+        quizD.SetActive(true);
+        quizDNo.SetActive(false);
         NextQuestion();
         quizWrong.Play();
     }
@@ -1375,7 +1531,14 @@ void Nothing()
         if (questionCorrect < 7)
         {
             Nothing();
-            ChangeExpression(emmaDistorted);
+            ChangeExpression(emmaDistortedJump);
+            ChangeName("Emma");
+            ChangeTextRed("You Fall!");
+            yield return Wait(3);
+            fadeOut.SetActive(true);
+            yield return Wait(2);
+            fadeOut.SetActive(false);
+            badEnd.SetActive(true);
             yield return Wait(3);
             fadeOut.SetActive(true);
             yield return Wait(2);
@@ -1384,9 +1547,9 @@ void Nothing()
         else
         {
             NoQuiz();
-            quizBox.SetActive(false);
             timer.SetActive(false);
-            ChangeName("Quiz");
+            ChangeExpression(emmaDistortedJump);
+            ChangeName("Emma");
             ChangeTextRed("You Pass!");
             enableNext = true;
             eventPos = 6;
