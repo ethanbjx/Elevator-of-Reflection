@@ -210,7 +210,7 @@ public class FloorNineEvents : MonoBehaviour
 
     IEnumerator Event6()
     {
-        ChangeExpression(tommy);
+        ChangeExpression(tommyNuetral);
         ChangeName("Tommy");
         ChangeText("What are you doing back so early?");
         eventPos = 7;
@@ -219,7 +219,7 @@ public class FloorNineEvents : MonoBehaviour
 
     IEnumerator Event7()
     {
-        ChangeExpression(brandom);
+        ChangeExpression(brandon);
         ChangeName("Brandom");
         ChangeText("Early?");
         eventPos = 8;
@@ -228,7 +228,7 @@ public class FloorNineEvents : MonoBehaviour
 
     IEnumerator Event8()
     {
-        ChangeExpression(tommy);
+        ChangeExpression(tommyNuetral);
         ChangeName("Tommy");
         ChangeText("Don’t you have work?");
         eventPos = 9;
@@ -239,7 +239,7 @@ public class FloorNineEvents : MonoBehaviour
     {
         NoCharacters();
         NoName();
-        ChangeText("(Brandon remembers. This was the day before. Before he was stuck in this hell of an elevator. He had returned home from a sharp pain in his shoulder and abdomen. He grumbled on and on about needing to rest.Brandon remembers that day. Before this, he went home and Lisa wasn’t there. Only them. ");
+        ChangeText("(Brandon remembers. This was the day before. Before he was stuck in this hell of an elevator. He had returned home from a sharp pain in his shoulder and abdomen. He grumbled on and on about needing to rest. Brandon remembers that day. Before this, he went home and Lisa wasn’t there. Only them. ");
         eventPos = 10;
         yield break;
     }
@@ -267,6 +267,8 @@ public class FloorNineEvents : MonoBehaviour
         yield break;
     }
 
+# Option A Sequence from here on out.
+
     public void OptionASelected()
     {
         NoOption();
@@ -277,7 +279,7 @@ public class FloorNineEvents : MonoBehaviour
 
     IEnumerator Event12()
     {
-        ChangeExpression(tommy);
+        ChangeExpression(tommySmile);
         ChangeName("Tommy");
         ChangeText("Really?");
         eventPos = 13;
@@ -301,5 +303,208 @@ public class FloorNineEvents : MonoBehaviour
         eventPos = 15;
         yield break;
     }
-}
+
+   IEnumerator Event15()
+    {
+        NoCharacters();
+        ChangeName("");
+        ChangeText("Brandon feels the heat creep up his neck. Anger fills his body. Tommy flinches under his gaze.");
+        eventPos = 16;
+        yield break;
+
+    }
+
+    IEnumerator Event16()
+    {
+          ChangeExpression(brandon);
+        ChangeName("Brandon");
+        ChangeText("Do not talk to me that way.");
+        eventPos = 17;
+        yield break;
+    }
+
+    IEnumerator Event17()
+    {
+        NoCharacters();
+        ChangeName("");
+        ChangeText("Brandon’s vision gets blurred. He doesn’t know when the belt got into his hand. His mind doesn’t remember doing it, but his body does. ");
+        eventPos = 18;
+        yield break;
+    }
+
+    IEnumerator Event18()
+    {
+       NoCharacters();
+        ChangeName("");
+        ChangeText("Tommy was on the floor. Brandon’s arm is tired. The Sun had set. Emma and Johnny were hiding. Tommy told them to.");
+        eventPos = 19;
+        yield break; 
+    }
+
+    IEnumerator Event19()
+    {
+       ChangeExpression(tommy);
+        ChangeName("Tommy");
+        ChangeText("…I’m sorry…");
+        eventPos = 20;
+        yield break;
+    }
+
+    IEnumerator Event20()
+    {
+          NoCharacters();
+        ChangeName("");
+        ChangeText("Brandon yells, in a voice all too familiar. Lisa returns home. The next moments become a blur.");
+eventPos = 21;
+        yield break;
+    }
+
+    IEnumerator Event21()
+    {
+         NoCharacters();
+        ChangeName("");
+        ChangeText("Soon Brandon is standing alone when the elevator dings.");
+        eventPos = 22;
+        yield break;
+    }
+
+#Option B from here on out.
+
+    IEnumerator Event22()
+    {
+        ChangeExpression(brandon);
+        ChangeName("Brandon");
+        ChangeText("It’s nothing");
+         eventPos = 23;
+        yield break;
+    }
+ 
+    IEnumerator Event23()
+    {
+        ChangeExpression(tommy);
+        ChangeName("Tommy");
+        ChangeText("Really? Did you get fired again?");
+        eventPos = 24;
+        yield break;
+    }
+
+#Fade Lisa Out b4 next scene (show lisa disappeared)
+
+    IEnumerator Event24()
+    {
+       ChangeExpression(brandon);
+        ChangeName("Brandon");
+        ChangeText("Excuse me?");
+        eventPos = 25;
+        yield break;
+    }
+
+    IEnumerator Event25()
+    {
+         NoCharacters();
+        ChangeName("");
+        ChangeText("Brandon feels the heat creep up his neck. Anger fills his body. Tommy flinches under his gaze.");
+        eventPos = 26;
+        yield break;
+    }
+
+    IEnumerator Event26()
+       {
+       ChangeExpression(brandon);
+        ChangeName("Brandon");
+        ChangeText("What are you trying to say?");
+        eventPos = 27;
+        yield break;
+    }
+
+    IEnumerator Event27()
+    {
+       NoCharacters();
+        ChangeName("");
+        ChangeText("Brandon’s vision gets blurred. He doesn’t know when the belt got into his hand. His mind doesn’t remember doing it, but his body does.");
+        eventPos = 28;
+        yield break;
+    }
+
+    IEnumerator Event28()
+    {
+          NoCharacters();
+        ChangeName("");
+        ChangeText("Brandon tried his best, to stop his swings, he used all his strength, but his body refused to obey.");
+eventPos = 29
+        yield break;
+    }
+
+    IEnumerator Event29()
+    {
+           NoCharacters();
+        ChangeName("");
+        ChangeText("Tommy was on the floor. Brandon’s arm is tired. The Sun had set. Emma and Johnny were hiding. Tommy told them to.");
+       eventPos = 30
+        yield break;
+    }
+
+    IEnumerator Event30()
+    {
+         ChangeExpression(tommyAbused);
+        ChangeName("Tommy");
+        ChangeText("…I’m sorry…");
+eventPos = 31
+  yield break;
+    }
+
+    IEnumerator Event31()
+    {
+          ChangeExpression(brandon);
+        ChangeName("Brandon");
+        ChangeText("Wait no, it’s not-");
+        eventPos = 32;
+        yield break;
+    }
+
+    IEnumerator Event32()
+    {
+        NoCharacters();
+        ChangeName("");
+        ChangeText("Brandon is cut off by himself. Brandon yells, in a voice all too familiar. Lisa returns home.");
+        eventPos = 33;
+        yield break;
+    }
+
+    IEnumerator Event33()
+    {
+       NoCharacters();
+        ChangeName("");
+        ChangeText("The next moments become a blur. Soon Brandon is standing alone when the elevator dings.");
+        eventPos = 34;
+        yield break;
+    }
+
+    IEnumerator Event34()
+    {
+       ChangeExpression(brandon);
+        ChangeName("Brandon");
+        ChangeText("...");
+        eventPos = 35;
+        yield break;
+    }
+
+    IEnumerator Event35()
+    {
+        ChangeExpression(brandon);
+        ChangeName("Brandon");
+        ChangeText("Lisa?");
+        eventPos = 36;
+        yield break;
+    }
+
+    IEnumerator Event36()
+       {
+       NoCharacters();
+        ChangeName("Elevator");
+           ChangeText("Crank to the next floor");
+        eventPos = 37;
+        yield break;
+    }
+
 */
