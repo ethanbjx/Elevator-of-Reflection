@@ -1248,105 +1248,38 @@ MonoBehaviour:
   charBubble: {fileID: 595159242}
   fadeOut: {fileID: 1536170646}
   fadeIn: {fileID: 54265737}
-  lisaShocked: {fileID: 2042872179}
-  lisaSmile: {fileID: 1045510595}
-  lisaFaceless: {fileID: 52272962}
-  lisaWorried: {fileID: 1851159104}
-  lisaDistorted: {fileID: 263677899}
-  lisaNuetral: {fileID: 1440436160}
-  emmaShocked: {fileID: 1220703462}
-  emmaCrying: {fileID: 935371372}
-  emmaSmile: {fileID: 1633725784}
-  emmaFaceless: {fileID: 139386215}
-  emmaWorried: {fileID: 1234953238}
-  emmaDistorted: {fileID: 1984674294}
-  emmaDistortedJump: {fileID: 274817395}
-  emmaNuetral: {fileID: 304471175}
-  emmaMouthless: {fileID: 437886445}
-  johnnyCrying: {fileID: 1319975382}
-  johnnySmile: {fileID: 101265784}
-  johnnyFaceless: {fileID: 1486513212}
-  johnnyDistorted: {fileID: 1152034449}
-  johnnyNuetral: {fileID: 1275683410}
-  johnnyMouthless: {fileID: 777575565}
-  tommyShocked: {fileID: 221843303}
-  tommyCrying: {fileID: 1560178536}
-  tommySmile: {fileID: 1560178536}
-  tommyFaceless: {fileID: 2033480498}
-  tommyWorried: {fileID: 1808635252}
-  tommyDistorted: {fileID: 1376207174}
-  tommyNuetral: {fileID: 365962829}
-  tommyMouthless: {fileID: 665287754}
-  tommyAbused: {fileID: 437740302}
-  brandon: {fileID: 1752670615}
-  mainTextObject: {fileID: 1527397932}
-  elevator: {fileID: 413678866}
-  elevator2: {fileID: 309162138}
-  livingRoom: {fileID: 1508976742}
-  grateClose: {fileID: 469856233}
-  grate: {fileID: 1326747196}
-  grateOpen: {fileID: 703069489}
-  grateClose2: {fileID: 1059864283}
-  grate2: {fileID: 964588301}
-  grateOpen2: {fileID: 599946820}
-  lever: {fileID: 1789369662}
-  popUpBox: {fileID: 324005306}
-  popUpBox2: {fileID: 918207374}
   optionA: {fileID: 212355701}
   optionAText: {fileID: 1440887764}
   optionB: {fileID: 1548940406}
   optionBText: {fileID: 600949232}
-  quizA: {fileID: 153474919}
-  quizAYes: {fileID: 447128740}
-  quizANo: {fileID: 614683945}
-  quizAText: {fileID: 558613119}
-  quizB: {fileID: 227864332}
-  quizBYes: {fileID: 1790897444}
-  quizBNo: {fileID: 1149100912}
-  quizBText: {fileID: 504994408}
-  quizC: {fileID: 1585306894}
-  quizCYes: {fileID: 2142175632}
-  quizCNo: {fileID: 1524794940}
-  quizCText: {fileID: 2087548397}
-  quizD: {fileID: 511176098}
-  quizDYes: {fileID: 229927728}
-  quizDNo: {fileID: 1468898433}
-  quizDText: {fileID: 1196929898}
-  quizQuestion1: {fileID: 1530779377}
-  quizQuestion2: {fileID: 1659974972}
-  quizQuestion3: {fileID: 155246035}
-  quizQuestion4: {fileID: 590220820}
-  quizQuestion5: {fileID: 652933884}
-  quizQuestion6: {fileID: 1195742196}
-  quizQuestion7: {fileID: 1654197153}
-  quizQuestion8: {fileID: 1775079812}
-  quizQuestion9: {fileID: 1198839631}
-  quizQuestion10: {fileID: 877802859}
-  quizQuestion11: {fileID: 1612544068}
+  mainTextObject: {fileID: 1527397932}
+  elevator: {fileID: 413678866}
+  livingRoom: {fileID: 1508976742}
+  grateClose: {fileID: 469856233}
+  grate: {fileID: 1326747196}
+  grateOpen: {fileID: 703069489}
+  lever: {fileID: 1789369662}
+  popUpBox: {fileID: 324005306}
   floorNum: {fileID: 940829311}
-  floorNum2: {fileID: 400162052}
   floorText: {fileID: 1319887437}
   redFadeIn: {fileID: 699146187}
-  timer: {fileID: 822526958}
   bedRoom: {fileID: 1065207286}
-  eyeOpen: {fileID: 1054321811}
+  diary: {fileID: 0}
+  diaryRip: {fileID: 0}
+  diaryArrow: {fileID: 0}
+  diary1: {fileID: 0}
+  diary2: {fileID: 0}
+  diary3: {fileID: 0}
+  diary4: {fileID: 0}
+  diary5: {fileID: 0}
+  diary6: {fileID: 0}
   eyeClose: {fileID: 1767981891}
-  eyeOpen1: {fileID: 336165024}
-  eyeOpen2: {fileID: 847184411}
-  eyeOpen3: {fileID: 230129263}
-  noClick: {fileID: 1570435732}
-  badEnd: {fileID: 886493766}
+  eyeOpen: {fileID: 1054321811}
+  emmaDistorted: {fileID: 1984674294}
+  brandon: {fileID: 1752670615}
   leverCrank: {fileID: 878363947}
-  suitcaseSlam: {fileID: 878363947}
-  glassBreakSound: {fileID: 878363947}
-  ding: {fileID: 878363947}
-  grateSound: {fileID: 878363947}
-  chug: {fileID: 878363947}
-  lisaScream: {fileID: 878363947}
-  quizCorrect: {fileID: 878363947}
-  quizWrong: {fileID: 878363947}
-  questionNum: 0
-  questionCorrect: 0
+  grateSoundClose: {fileID: 0}
+  grateSoundOpen: {fileID: 0}
   eventPos: 0
   textToSpeak: 
   currentTextLength: 0
@@ -1514,7 +1447,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.RawImage
   m_Material: {fileID: 0}
-  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_Color: {r: 0.40784314, g: 0.40784314, b: 0.40784314, a: 1}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1

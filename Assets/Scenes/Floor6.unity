@@ -1318,7 +1318,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.RawImage
   m_Material: {fileID: 0}
-  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_Color: {r: 0.40784314, g: 0.40784314, b: 0.40784314, a: 1}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -5800,11 +5800,13 @@ MonoBehaviour:
   crayonDrawing: {fileID: 985134260}
   crayonDrawingBroken: {fileID: 1849115849}
   badEnd: {fileID: 1512493144}
+  hiddenAchievement: {fileID: 0}
   leverCrank: {fileID: 878363947}
   suitcaseSlam: {fileID: 878363947}
   glassBreakSound: {fileID: 878363947}
   ding: {fileID: 878363947}
-  grateSound: {fileID: 878363947}
+  grateSoundClose: {fileID: 0}
+  grateSoundOpen: {fileID: 0}
   chug: {fileID: 878363947}
   lisaScream: {fileID: 878363947}
   quizCorrect: {fileID: 878363947}
@@ -5815,6 +5817,7 @@ MonoBehaviour:
   textToSpeak: 
   currentTextLength: 0
   textLength: 0
+  squareCount: 0
   enableNext: 1
   option: 0
 --- !u!4 &1273515606

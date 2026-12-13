@@ -56,7 +56,7 @@ public class FloorEightEvents : MonoBehaviour
     [SerializeField] GameObject grateOpen;
     [SerializeField] GameObject lever;
     [SerializeField] GameObject popUpBox;
-    [SerializeField] GameObject floorNum;;
+    [SerializeField] GameObject floorNum;
     [SerializeField] GameObject floorText;
     [SerializeField] GameObject redFadeIn;
     [SerializeField] GameObject bedRoom;
@@ -65,6 +65,10 @@ public class FloorEightEvents : MonoBehaviour
     [SerializeField] GameObject eyeOpen1;
     [SerializeField] GameObject eyeOpen2;
     [SerializeField] GameObject eyeOpen3;
+    [SerializeField] GameObject optionA;
+    [SerializeField] GameObject optionAText;
+    [SerializeField] GameObject optionB;
+    [SerializeField] GameObject optionBText;
 
     [SerializeField] AudioSource leverCrank;
     [SerializeField] AudioSource ding;
@@ -116,8 +120,7 @@ public class FloorEightEvents : MonoBehaviour
     {
         floorText.SetActive(true);
         ChangeName("Elevator");
-        ChangeText("Floor 3");
-        ding.Play();
+        ChangeText("Floor 8");
 
         yield return Wait(2);
 
@@ -142,151 +145,147 @@ public class FloorEightEvents : MonoBehaviour
         yield break;
     }
 
-    IEnumerator Event3()
+        IEnumerator Event3()
     {
         elevator.SetActive(false);
-        ChangeExpression(emmaSmile);
-        ChangeName("Emma");
-        ChangeText("Dad, could you help me out? I’m a little confused.. It’s math.");
+        ChangeExpression(brandon);
+        ChangeName("Brandon");
+        ChangeText("...");
         eventPos = 4;
         yield break;
     }
 
     IEnumerator Event4()
     {
-        ChangeExpression(brandon);
+       ChangeExpression(brandon);
         ChangeName("Brandon");
-        ChangeText("Let me see.");
+        ChangeText("What is it now?");
         eventPos = 5;
         yield break;
     }
 
     IEnumerator Event5()
     {
-        NoCharacters();
-        NoText();
+        ChangeExpression(lisaSmile);
+        ChangeName("Lisa");
+        ChangeText("Tired?");
+        eventPos = 6;
         yield break;
     }
 
     IEnumerator Event6()
-    {
-        ChangeExpression(emmaShocked);
-        ChangeName("Emma");
-        ChangeText("Thanks but, I don’t really understand…");
+   {
+        ChangeExpression(brandon);
+        ChangeName("Brandon");
+        ChangeText("Lisa?");
         eventPos = 7;
         yield break;
     }
 
     IEnumerator Event7()
     {
-        eventPos = 0;
-        NoCharacters();
-        NoName();
-        ChangeText("(Brandon suddenly feels frustrated, a wave of impatience washes over him. He is suddenly aware of the stuffy, hot suit he is wearing.)");
-        yield return Wait(5);
-        enableNext = false; 
-        redFadeIn.SetActive(true);
-        ChangeOptionA("\"Educate her\"");
-        ChangeOptionB("\"Explain Again\"");
+        ChangeExpression(lisaSmile);
+        ChangeName("Lisa");
+        ChangeText("Hey.");
+        eventPos = 8;
         yield break;
     }
 
     IEnumerator Event8()
     {
-        ChangeExpression(emmaShocked);
-        ChangeName("Emma");
-        ChangeText("I’m sorry, but I really can’t get it.");
+        ChangeExpression(brandon);
+        ChangeName("Brandon");
+        ChangeText("You have no idea how happy I am to see you.");
         eventPos = 9;
         yield break;
     }
 
     IEnumerator Event9()
     {
-        ChangeExpression(brandon);
-        ChangeName("Brandon");
-        ChangeText("Then you should have paid attention in class.");
+        ChangeExpression(lisaSmile);
+        ChangeName("Lisa");
+        ChangeText("hm?");
         eventPos = 10;
         yield break;
     }
 
     IEnumerator Event10()
     {
-        ChangeExpression(emmaWorried);
-        ChangeName("Emma");
-        ChangeText("But..");
+        NoCharacters();
+        NoName();
+        ChangeText("(Lisa is looking at Brandon’s arm.)");
         eventPos = 11;
         yield break;
     }
 
     IEnumerator Event11()
     {
-        NoCharacters();
-        NoName();
-        ChangeText("(Brandon starts feeling anger and frustration. He slaps her across the face.)");
+        ChangeExpression(lisaWorried);
+        ChangeName("Lisa");
+        ChangeText("Tommy was relentless, you have his scars on your arms.");
         eventPos = 12;
-        yield break;
+        yield break; 
     }
 
     IEnumerator Event12()
     {
         ChangeExpression(brandon);
         ChangeName("Brandon");
-        ChangeTextRed("Can’t you see I’m tired! Stop wasting my time!");
+        ChangeText("He was. They all were.");
         eventPos = 13;
         yield break;
     }
 
     IEnumerator Event13()
     {
-        ChangeExpression(emmaCrying);
-        ChangeName("Emma");
-        ChangeText("I’m sorry..");
+         ChangeExpression(lisaSmile);
+        ChangeName("Lisa");
+        ChangeText("Mhmm.");
         eventPos = 14;
-        yield break;
+        yield break; 
     }
 
     IEnumerator Event14()
     {
-        NoCharacters();
-        NoName();
-        ChangeText("(Brandon is about to head to his room. Emma suddenly speaks again.)");
+      ChangeExpression(brandon);
+        ChangeName("Brandon");
+        ChangeText("They weren’t themselves, and I keep having these dreams? Visions?");
         eventPos = 15;
         yield break;
     }
 
     IEnumerator Event15()
     {
-        ChangeExpression(emmaFaceless);
-        ChangeName("Emma");
-        ChangeTextRed("You really are pathetic aren’t you.");
-        glassBreakSound.Play();
-        eventPos = 16;
+        ChangeExpression(lisaDistored);
+        ChangeName("Lisa");
+        ChangeTextRED("Have you got the message?");
+        enableNext = false;
+        yield return Wait(1);
+        redFadeIn.SetActive(true);
+        yield return Wait(1);
+        enableNext = false;
+        ChangeOptionA("\"Huh?\"");
+        ChangeOptionB("\"Message..?\"");
+        eventPos = 0;
         yield break;
+
     }
 
+//Here on out its option A
     IEnumerator Event16()
     {
-        NoCharacters();
-        NoName();
-        ChangeText("(Brandon suddenly feels pain on his right cheek. His eyes blur and theres heavy feeling in his chest. The feeling of fear clouds his brain.)");
-        yield return Wait(5);
-        eyeClose.SetActive(true);
-        yield return Wait(1);
-        arrow.SetActive(true);
+        ChangeExpression(brandon);
+        ChangeName("Brandon");
+        ChangeText("What are you talking about?");
         eventPos = 17;
         yield break;
     }
 
     IEnumerator Event17()
     {
-        eyeClose.SetActive(false);
-        ChangeExpression(emmaFaceless);
-        eyeOpen.SetActive(true);
-
-        yield return Wait(1);
-
-        eyeOpen.SetActive(false);
-        ChangeText("(Brandon is confused, he has never felt like this before. He is left staring at a faceless Emma.)");
+        ChangeExpression(lisaNuetral);
+        ChangeName("Lisa");
+        ChangeText("The visions, the dreams. Our children have been trying to tell you things. Things you would’ve never noticed yourself.");
         eventPos = 18;
         yield break;
     }
@@ -295,79 +294,79 @@ public class FloorEightEvents : MonoBehaviour
     {
         ChangeExpression(brandon);
         ChangeName("Brandon");
-        ChangeText("Whatever you’re doing, Stop!");
+        ChangeTextRed(" You... put me through all this suffering.");
         eventPos = 19;
-        yield break;
+        yield break; 
     }
 
     IEnumerator Event19()
     {
-        NoCharacters();
-        elevator.SetActive(true);
-        NoName();
-        ChangeText("(The pain stops. Brandon returns to the elevator.)");
+        ChangeExpression(lisaNuetral);
+        ChangeName("Lisa");
+        ChangeText("...");
         eventPos = 20;
         yield break;
     }
 
     IEnumerator Event20()
     {
-        ChangeExpression(emmaDistortedJump);
-        grateClose.SetActive(true);
-        grateSoundClose.Play();
-
-        yield return Wait(5);
-
-        NoName();
-        ChangeText("(When Brandon closes the doors Emma is standing outside. He can see her through the grid.)");
-        eventPos = 39;
+        ChangeExpression(brandon);
+        ChangeName("Brandon");
+        ChangeTextRed("Did you guys plan this? To hurt me?");
+        eventPos = 21;
         yield break;
     }
 
-
     IEnumerator Event21()
     {
-        NoCharacters();
-        NoName();
-        ChangeText("(Brandon continues to explain each question one by one to Emma.)");
+        ChangeExpression(lisaNuetral);
+        ChangeName("Lisa");
+        ChangeText("...");
         eventPos = 22;
         yield break;
     }
 
     IEnumerator Event22()
     {
-        ChangeExpression(emmaSmile);
-        ChangeName("Emma");
-        ChangeText("Is that it?");
+        ChangeExpression(brandon);
+        ChangeName("Brandon");
+        ChangeTextRed("How could you?!");
         eventPos = 23;
         yield break;
     }
-
+ 
     IEnumerator Event23()
     {
-        ChangeExpression(brandon);
-        ChangeName("Brandon");
-        ChangeText("Yes.");
+        ChangeExpression(lisaSmile);
+        ChangeName("Lisa");
+        ChangeText("I see… some things really never change.");
         eventPos = 24;
         yield break;
     }
+//Fade Lisa Out b4 next scene (show lisa disappeared)
 
     IEnumerator Event24()
     {
-        ChangeExpression(emmaSmile);
-
-        yield return Wait(3);
-
-        NoName();
-        ChangeText("(Emma doesn’t write in her book, she just stands up and smiles at Brandon. )");
+        eyeClose.SetActive(true);
+        yield ruturn Wait(1);
+        ChangeExpression(lisaSmile);
+        eyeClose.SetActive(false);
+        eyeOpen.SetActive(true);
+        yield ruturn Wait(1);
+        eyeOpen.SetActive(false);
+        ChangeExpression(lisaDistorted);
+        ChangeExpression(brandon);
+        ChangeName("Brandon");
+        ChangeText("Lisa!!! Come back!");
         eventPos = 25;
         yield break;
     }
 
     IEnumerator Event25()
     {
-        ChangeName("Emma");
-        ChangeText("Thanks dad. That wasn’t so hard was it?");
+        NoCharacters();
+        NoName();
+        ChangeText("(The elevator dings behind him. It’s waiting.)");
         eventPos = 26;
         yield break;
     }
@@ -376,7 +375,7 @@ public class FloorEightEvents : MonoBehaviour
     {
         ChangeExpression(brandon);
         ChangeName("Brandon");
-        ChangeText("What?");
+        ChangeTextRed("…how many more.");
         eventPos = 27;
         yield break;
     }
@@ -385,90 +384,105 @@ public class FloorEightEvents : MonoBehaviour
     {
         NoCharacters();
         NoName();
-        ChangeText("(Brandon suddenly feels pain on his right cheek. His eyes blur and theres heavy feeling in his chest.)");
-        eventPos = 28;
+        ChangeText("(The elevator dings behind him. It’s waiting.)");
+        eventPos = 40;
         yield break;
     }
 
-    IEnumerator Event28()
-    {
-        ChangeText("(The feeling of fear clouds his brain. Brandon is confused, he has never felt like this before.)");
-        eventPos = 29;
-        yield break;
-    }
-
+//Here on out its Option B sequence
     IEnumerator Event29()
     {
-        ChangeExpression(emmaFaceless);
-        NoName();
-        ChangeText("(Brandon is left staring at a faceless Emma.)");
-        eventPos = 30;
+        ChangeExpression(brandon);
+        ChangeName("Brandon");
+        ChangeText("...I see.");
+        eventPos = 30
         yield break;
     }
 
     IEnumerator Event30()
     {
-        ChangeName("Emma");
-        ChangeText("You feel that? That is how you would’ve reacted.");
-        eventPos = 31;
-        yield break;
+         ChangeExpression(lisaNuetral);
+        ChangeName("Lisa");
+        ChangeText("The visions, the dreams. Our children have been trying to tell you things. Things you would’ve never noticed yourself.");
+eventPos = 31
+  yield break;
     }
 
     IEnumerator Event31()
     {
-        ChangeExpression(emmaFaceless);
-        NoName();
-        ChangeText("Brandon is left staring at a faceless Emma.");
+          ChangeExpression(brandon);
+        ChangeName("Brandon");
+        ChangeText("That was… terrifying. They were acting like.. monsters.");
         eventPos = 32;
         yield break;
     }
 
     IEnumerator Event32()
     {
-        ChangeExpression(brandon);
-        ChangeName("Brandon");
-        ChangeText(". .");
+      ChangeExpression(lisaNuetral);
+        ChangeName("Lisa");
+        ChangeText("Scary isn’t it. Living in constant fear, unsure what may happen next.");
         eventPos = 33;
         yield break;
     }
 
     IEnumerator Event33()
     {
-        ChangeExpression(emmaFaceless);
-        ChangeName("Emma");
-        ChangeText("Thats how it feels. Father.");
-        eyeClose.SetActive(true);
-
-        yield return Wait(1);
-
-        eyeClose.SetActive(false);
-        ChangeExpression(emmaDistorted);
-        eyeOpen.SetActive(true);
-
-        yield return Wait(1);
-
-        eyeOpen.SetActive(false);
+        ChangeExpression(brandon);
+        ChangeName("Brandon");
+        ChangeText("Yes. I see now.");
         eventPos = 34;
         yield break;
     }
 
     IEnumerator Event34()
     {
-        ChangeExpression(emmaFaceless);
-        NoName();
-        ChangeText("Brandon is left staring at a faceless Emma.");
+       ChangeExpression(lisaSmile);
+        ChangeName("Lisa");
+        ChangeText("…Good. Thank you.");
         eventPos = 35;
         yield break;
     }
 
+//Lisa Fades away here.
+
     IEnumerator Event35()
     {
-        NoCharacters();
-        NoName();
-        ChangeText("(Brandon is left standing alone, not knowing when Emma dissapeared.)");
+        ChangeExpression(brandon);
+        ChangeName("Brandon");
+        ChangeText("Lisa?");
         eventPos = 36;
         yield break;
     }
+
+    IEnumerator Event36()
+       {
+       NoCharacters();
+        ChangeName("");
+           ChangeText("The elevator dings behind Brandon. It’s waiting.");
+        eventPos = 37;
+        yield break;
+    }
+
+    IEnumerator Event37()
+    {
+      ChangeExpression(brandon);
+        ChangeName("Brandon");
+        ChangeText("Let’s get this over with.");
+        eventPos = 38;
+        yield break;
+    }
+
+
+    IEnumerator Event38()
+    {
+       NoCharacters();
+        ChangeName("");
+           ChangeText("Brandon moves to the elevator. (Crank the elevator.");
+        eventPos = 39;
+        yield break;
+    }
+
 
     IEnumerator Event36()
     {
