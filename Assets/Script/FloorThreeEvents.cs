@@ -17,12 +17,6 @@ public class FloorThreeEvents : MonoBehaviour
     [SerializeField] GameObject charBubble;
     [SerializeField] GameObject fadeOut;
     [SerializeField] GameObject fadeIn;
-    [SerializeField] GameObject lisaShocked;
-    [SerializeField] GameObject lisaSmile;
-    [SerializeField] GameObject lisaFaceless;
-    [SerializeField] GameObject lisaWorried;
-    [SerializeField] GameObject lisaDistorted;
-    [SerializeField] GameObject lisaNuetral;
     [SerializeField] GameObject emmaShocked;
     [SerializeField] GameObject emmaCrying;
     [SerializeField] GameObject emmaSmile;
@@ -32,21 +26,6 @@ public class FloorThreeEvents : MonoBehaviour
     [SerializeField] GameObject emmaDistortedJump;
     [SerializeField] GameObject emmaNuetral;
     [SerializeField] GameObject emmaMouthless;
-    [SerializeField] GameObject johnnyCrying;
-    [SerializeField] GameObject johnnySmile;
-    [SerializeField] GameObject johnnyFaceless;
-    [SerializeField] GameObject johnnyDistorted;
-    [SerializeField] GameObject johnnyNuetral;
-    [SerializeField] GameObject johnnyMouthless;
-    [SerializeField] GameObject tommyShocked;
-    [SerializeField] GameObject tommyCrying;
-    [SerializeField] GameObject tommySmile;
-    [SerializeField] GameObject tommyFaceless;
-    [SerializeField] GameObject tommyWorried;
-    [SerializeField] GameObject tommyDistorted;
-    [SerializeField] GameObject tommyNuetral;
-    [SerializeField] GameObject tommyMouthless;
-    [SerializeField] GameObject tommyAbused;
     [SerializeField] GameObject brandon;
     [SerializeField] GameObject mainTextObject;
     [SerializeField] GameObject elevator;
@@ -100,9 +79,6 @@ public class FloorThreeEvents : MonoBehaviour
     [SerializeField] GameObject bedRoom;
     [SerializeField] GameObject eyeOpen;
     [SerializeField] GameObject eyeClose;
-    [SerializeField] GameObject eyeOpen1;
-    [SerializeField] GameObject eyeOpen2;
-    [SerializeField] GameObject eyeOpen3;
     [SerializeField] GameObject noClick;
     [SerializeField] GameObject badEnd;
     
@@ -110,8 +86,8 @@ public class FloorThreeEvents : MonoBehaviour
     [SerializeField] AudioSource leverCrank;
     [SerializeField] AudioSource suitcaseSlam;
     [SerializeField] AudioSource glassBreakSound;
-    [SerializeField] AudioSource ding;
-    [SerializeField] AudioSource grateSound;
+    [SerializeField] AudioSource grateSoundClose;
+    [SerializeField] AudioSource grateSoundOpen;
     [SerializeField] AudioSource chug;
     [SerializeField] AudioSource lisaScream;
     [SerializeField] AudioSource quizCorrect;
@@ -173,7 +149,6 @@ public class FloorThreeEvents : MonoBehaviour
         floorText.SetActive(true);
         ChangeName("Elevator");
         ChangeText("Floor 3");
-        ding.Play();
 
         yield return Wait(2);
 
@@ -189,7 +164,7 @@ public class FloorThreeEvents : MonoBehaviour
         floorText.SetActive(false);
         grateOpen.SetActive(true);
         grate.SetActive(false);
-        grateSound.Play();
+        grateSoundOpen.Play();
 
         yield return Wait(5);
 
@@ -219,6 +194,7 @@ public class FloorThreeEvents : MonoBehaviour
 
     IEnumerator Event5()
     {
+        eventPos = 0;  
         NoCharacters();
         NoText();
         NextQuestion();
@@ -371,7 +347,7 @@ public class FloorThreeEvents : MonoBehaviour
     {
         ChangeExpression(emmaDistortedJump);
         grateClose.SetActive(true);
-        grateSound.Play();
+        grateSoundClose.Play();
 
         yield return Wait(5);
 
@@ -544,7 +520,7 @@ public class FloorThreeEvents : MonoBehaviour
         ChangeName("Emma");
         ChangeText("Check on Johnny..");
         grateClose2.SetActive(true);
-        grateSound.Play();
+        grateSoundClose.Play();
 
         yield return Wait(5);
 
@@ -1092,12 +1068,6 @@ public class FloorThreeEvents : MonoBehaviour
 
     void NoCharacters()
     {
-        lisaNuetral.SetActive(false);
-        lisaShocked.SetActive(false);
-        lisaSmile.SetActive(false);
-        lisaFaceless.SetActive(false);
-        lisaWorried.SetActive(false);
-        lisaDistorted.SetActive(false);
         brandon.SetActive(false);
         emmaShocked.SetActive(false);
         emmaCrying.SetActive(false);
@@ -1167,12 +1137,6 @@ public class FloorThreeEvents : MonoBehaviour
         charBubble.SetActive(false);
         fadeOut.SetActive(false);
         fadeIn.SetActive(false);
-        lisaShocked.SetActive(false);
-        lisaSmile.SetActive(false);
-        lisaFaceless.SetActive(false);
-        lisaWorried.SetActive(false);
-        lisaDistorted.SetActive(false);
-        lisaNuetral.SetActive(false);
         emmaShocked.SetActive(false);
         emmaCrying.SetActive(false);
         emmaSmile.SetActive(false);
@@ -1182,21 +1146,6 @@ public class FloorThreeEvents : MonoBehaviour
         emmaDistortedJump.SetActive(false);
         emmaNuetral.SetActive(false);
         emmaMouthless.SetActive(false);
-        johnnyCrying.SetActive(false);
-        johnnySmile.SetActive(false);
-        johnnyFaceless.SetActive(false);
-        johnnyDistorted.SetActive(false);
-        johnnyNuetral.SetActive(false);
-        johnnyMouthless.SetActive(false);
-        tommyShocked.SetActive(false);
-        tommyCrying.SetActive(false);
-        tommySmile.SetActive(false);
-        tommyFaceless.SetActive(false);
-        tommyWorried.SetActive(false);
-        tommyDistorted.SetActive(false);
-        tommyNuetral.SetActive(false);
-        tommyMouthless.SetActive(false);
-        tommyAbused.SetActive(false);
         brandon.SetActive(false);
         mainTextObject.SetActive(false);
         elevator.SetActive(false);
@@ -1250,9 +1199,6 @@ public class FloorThreeEvents : MonoBehaviour
         bedRoom.SetActive(false);
         eyeOpen.SetActive(false);
         eyeClose.SetActive(false);
-        eyeOpen1.SetActive(false);
-        eyeOpen2.SetActive(false);
-        eyeOpen3.SetActive(false);
         noClick.SetActive(false);
         badEnd.SetActive(false);
     }
@@ -1441,9 +1387,9 @@ public class FloorThreeEvents : MonoBehaviour
         yield return Wait(2);
         quizA.SetActive(true);
         quizAYes.SetActive(false);
+        questionCorrect++;
         NextQuestion();
         quizCorrect.Play();
-        questionCorrect++;
     }
 
     IEnumerator QuizYesB()
@@ -1453,9 +1399,9 @@ public class FloorThreeEvents : MonoBehaviour
         yield return Wait(2);
         quizB.SetActive(true);
         quizBYes.SetActive(false);
+        questionCorrect++;
         NextQuestion();
         quizCorrect.Play();
-        questionCorrect++;
     }
 
     IEnumerator QuizYesC()
@@ -1465,9 +1411,9 @@ public class FloorThreeEvents : MonoBehaviour
         yield return Wait(2);
         quizC.SetActive(true);
         quizCYes.SetActive(false);
+        questionCorrect++;
         NextQuestion();
         quizCorrect.Play();
-        questionCorrect++;
     }
 
     IEnumerator QuizYesD()
@@ -1477,9 +1423,9 @@ public class FloorThreeEvents : MonoBehaviour
         yield return Wait(2);
         quizD.SetActive(true);
         quizDYes.SetActive(false);
+        questionCorrect++;
         NextQuestion();
         quizCorrect.Play();
-        questionCorrect++;
     }
 
     IEnumerator QuizNoA()
@@ -1528,7 +1474,8 @@ public class FloorThreeEvents : MonoBehaviour
 
     IEnumerator CheckAnswer()
     {
-        if (questionCorrect < 7)
+        StopTimer();
+        if (questionCorrect < 6)
         {
             Nothing();
             ChangeExpression(emmaDistortedJump);

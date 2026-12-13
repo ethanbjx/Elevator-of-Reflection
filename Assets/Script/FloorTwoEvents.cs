@@ -160,8 +160,8 @@ public class FloorTwoEvents : MonoBehaviour
         yield return Wait(2);
         redFadeIn.SetActive(true);
         yield return Wait(1);
-        ChangeOptionA("\"Excuse yourself, tell him to talk tomorrow\"");
-        ChangeOptionB("\"Take a painkiller later\"");
+        ChangeOptionA("\"Excuse yourself, tell him to talk tomorrow.\"");
+        ChangeOptionB("\"Take a painkiller later.\"");
         eventPos = 0;
         yield break;
     }

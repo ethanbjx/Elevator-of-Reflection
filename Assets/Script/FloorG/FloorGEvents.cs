@@ -48,6 +48,7 @@ public class FloorGEvents : MonoBehaviour
     void Start()
     {
         PlayerPrefs.SetInt("LoadState", 1);
+        PlayerPrefs.SetInt("Karma", 0);
         PlayerPrefs.Save();
         Nothing();
         black.SetActive(true);
@@ -70,7 +71,7 @@ public class FloorGEvents : MonoBehaviour
     IEnumerator EventStarter()
     {
         flatLine.Play();
-        yield return Wait(3);
+        yield return Wait(5);
         mainMenu.Play();
         deathCert.SetActive(true);
         yield return Wait(5);
@@ -105,7 +106,7 @@ public class FloorGEvents : MonoBehaviour
     {
         hotelLobby.SetActive(false);
         hotelLobbyClose.SetActive(true);
-        ChangeText("(Brandon walks into the hotel lobby. Seeing a letter on the desk he decides to open the latter.)");
+        ChangeText("(Brandon walks into the hotel lobby. Seeing a letter on the desk he decides to open the letter.)");
         eventPos = 4;
         yield break;
     }

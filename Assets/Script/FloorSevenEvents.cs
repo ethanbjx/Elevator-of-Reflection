@@ -57,12 +57,12 @@ public class FloorSevenEvents : MonoBehaviour
 
     void Start()
     {
-        PlayerPrefs.SetInt("LoadState", 4);
+        PlayerPrefs.SetInt("LoadState", 8);
         PlayerPrefs.Save();
         Nothing();
         grate.SetActive(true);
         elevator.SetActive(true);
-        bedRoom.SetActive(true);
+        livingRoom.SetActive(true);
         fadeIn.SetActive(true);
 
         StartCoroutine(EventStarter());
@@ -317,7 +317,7 @@ public class FloorSevenEvents : MonoBehaviour
     {
         NoCharacters();
         NoName();
-        ChangeText("(Brandon’s cheat tightens, he already knew the answer.)");
+        ChangeText("(Brandon’s chest tightens, he already knew the answer.)");
         eventPos = 26;
         yield break;
     }
@@ -697,7 +697,7 @@ public class FloorSevenEvents : MonoBehaviour
 
         yield return Wait(3);
 
-        SceneManager.LoadScene(6);
+        SceneManager.LoadScene(10);
         yield break;
     }
 
@@ -712,7 +712,7 @@ public class FloorSevenEvents : MonoBehaviour
     {
         ChangeExpression(brandon);
         ChangeName("Brandon");
-        ChangeText("Do you have a pea for a brain? Even Johnny could solve this!");
+        ChangeText("...");
         AddKarma();
         eventPos = 29;
         enableNext = true;
@@ -731,7 +731,7 @@ public class FloorSevenEvents : MonoBehaviour
     {
         ChangeExpression(brandon);
         ChangeName("Brandon");
-        ChangeText("This is simple math.");
+        ChangeText("...");
         MinusKarma();
         eventPos = 42;
         enableNext = true;

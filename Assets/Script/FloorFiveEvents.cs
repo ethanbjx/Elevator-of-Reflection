@@ -59,7 +59,7 @@ public class FloorFiveEvents : MonoBehaviour
 
     void Start()
     {
-        PlayerPrefs.SetInt("LoadState", 4);
+        PlayerPrefs.SetInt("LoadState", 6);
         PlayerPrefs.Save();
         Nothing();
         grate.SetActive(true);
@@ -301,7 +301,7 @@ public class FloorFiveEvents : MonoBehaviour
 
         yield return Wait(3);
 
-        SceneManager.LoadScene(6);
+        SceneManager.LoadScene(8);
         yield break;
     }
 
@@ -317,7 +317,7 @@ public class FloorFiveEvents : MonoBehaviour
         ChangeExpression(brandon);
         ChangeName("Brandon");
         ChangeText("...");
-        MinusKarma();
+        AddKarma();
         eventPos = 12;
         enableNext = true;
         yield break;
@@ -336,7 +336,7 @@ public class FloorFiveEvents : MonoBehaviour
         NoCharacters();
         NoName();
         ChangeText("(Brandon tears the diary.)");
-        AddKarma();
+        MinusKarma();
         eventPos = 13;
         enableNext = true;
         yield break;

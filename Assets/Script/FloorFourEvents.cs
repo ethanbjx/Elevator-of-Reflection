@@ -303,8 +303,8 @@ public class FloorFourEvents : MonoBehaviour
         redFadeIn.SetActive(true);
         yield return Wait(1);
         enableNext = false;
-        ChangeOptionA("\"Endure it\"");
-        ChangeOptionB("\"BEG him to stop\"");
+        ChangeOptionA("\"Endure it.\"");
+        ChangeOptionB("\"Beg him to stop.\"");
         yield break;
     }
 
@@ -436,7 +436,7 @@ public class FloorFourEvents : MonoBehaviour
         ChangeExpression(tommyShocked);
         ChangeName("Tommy");
         ChangeText("Did you stop when we asked? When we begged?!");
-        eventPos = 35;
+        eventPos = 36;
         yield break;
     }
 
@@ -445,7 +445,7 @@ public class FloorFourEvents : MonoBehaviour
         ChangeExpression(brandon);
         ChangeName("Brandon");
         ChangeText("I didn’t know!");
-        eventPos = 36;
+        eventPos = 37;
         yield break;
     }
 
@@ -454,7 +454,7 @@ public class FloorFourEvents : MonoBehaviour
         ChangeExpression(tommySmile);
         ChangeName("Tommy");
         ChangeText("You didn’t know? Ha.");
-        eventPos = 37;
+        eventPos = 38;
         yield break;
     }
 
@@ -463,7 +463,7 @@ public class FloorFourEvents : MonoBehaviour
         ChangeExpression(tommySmile);
         ChangeName("Tommy");
         ChangeText("Of course you didn’t; you never treated us as human beings anyways.");
-        eventPos = 38;
+        eventPos = 39;
         yield break;
     }
 
@@ -472,7 +472,7 @@ public class FloorFourEvents : MonoBehaviour
         ChangeExpression(brandon);
         ChangeName("Brandon");
         ChangeText("I do! You are my family, I could never-");
-        eventPos = 39;
+        eventPos = 40;
         yield break;
     }
 
@@ -481,7 +481,7 @@ public class FloorFourEvents : MonoBehaviour
         ChangeExpression(tommyDistorted);
         ChangeName("Tommy");
         ChangeTextRed("Family? How Hilarious.");
-        eventPos = 40;
+        eventPos = 41;
         yield break;
     }
 
@@ -490,7 +490,7 @@ public class FloorFourEvents : MonoBehaviour
         ChangeExpression(brandon);
         ChangeName("Brandon");
         ChangeText("I-");
-        eventPos = 41;
+        eventPos = 42;
         yield break;
     }
 
@@ -499,7 +499,7 @@ public class FloorFourEvents : MonoBehaviour
         ChangeExpression(tommySmile);
         ChangeName("Tommy");
         ChangeText("Enough. I’m tired.");
-        eventPos = 42;
+        eventPos = 43;
         yield break;
     }
 
@@ -518,7 +518,7 @@ public class FloorFourEvents : MonoBehaviour
         eyeClose.SetActive(true);
         yield return Wait(1);
         arrow.SetActive(true);
-        eventPos = 43;
+        eventPos = 44;
         yield break;
     }
 
@@ -532,7 +532,7 @@ public class FloorFourEvents : MonoBehaviour
         yield return Wait(1);
         eyeOpen.SetActive(false);
         ChangeText("(Brandon blinks. He is back in the elevator.)");
-        eventPos = 44;
+        eventPos = 45;
         yield break;
     }
 
@@ -541,7 +541,7 @@ public class FloorFourEvents : MonoBehaviour
         ChangeExpression(brandon);
         ChangeName("Brandon");
         ChangeText("Why? Why should I crank it? To endure more pain?! ");
-        eventPos = 45;
+        eventPos = 46;
         yield break;
     }
 

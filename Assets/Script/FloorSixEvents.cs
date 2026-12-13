@@ -122,7 +122,7 @@ public class FloorSixEvents : MonoBehaviour
 
     void Start()
     {
-        PlayerPrefs.SetInt("LoadState", 6);
+        PlayerPrefs.SetInt("LoadState", 7);
         PlayerPrefs.Save();
         Nothing();
         grate.SetActive(true);
@@ -1653,9 +1653,9 @@ public class FloorSixEvents : MonoBehaviour
         yield return Wait(2);
         blockOptionStar.SetActive(true);
         blockStarYes.SetActive(false);
+        questionCorrect++;
         NextBlock();
         quizCorrect.Play();
-        questionCorrect++;
     }
 
     IEnumerator StarNo()
@@ -1676,9 +1676,9 @@ public class FloorSixEvents : MonoBehaviour
         yield return Wait(2);
         blockOptionCircle.SetActive(true);
         blockCircleYes.SetActive(false);
+        questionCorrect++;
         NextBlock();
         quizCorrect.Play();
-        questionCorrect++;
     }
 
     IEnumerator CircleNo()
@@ -1699,10 +1699,10 @@ public class FloorSixEvents : MonoBehaviour
         yield return Wait(2);
         blockOptionSquare.SetActive(true);
         blockSquareYes.SetActive(false);
-        NextBlock();
-        quizCorrect.Play();
         questionCorrect++;
         squareCount++;
+        NextBlock();
+        quizCorrect.Play();
     }
 
     IEnumerator SquareNo()
@@ -1723,9 +1723,9 @@ public class FloorSixEvents : MonoBehaviour
         yield return Wait(2);
         blockOptionHeart.SetActive(true);
         blockHeartYes.SetActive(false);
+        questionCorrect++;
         NextBlock();
         quizCorrect.Play();
-        questionCorrect++;
     }
 
     IEnumerator HeartNo()
@@ -1746,9 +1746,9 @@ public class FloorSixEvents : MonoBehaviour
         yield return Wait(2);
         blockOptionTriangle.SetActive(true);
         blockTriangleYes.SetActive(false);
+        questionCorrect++;
         NextBlock();
         quizCorrect.Play();
-        questionCorrect++;
     }
 
     IEnumerator TriangleNo()
@@ -1769,9 +1769,9 @@ public class FloorSixEvents : MonoBehaviour
         yield return Wait(2);
         blockOptionRectangle.SetActive(true);
         blockRectangleYes.SetActive(false);
+        questionCorrect++;
         NextBlock();
         quizCorrect.Play();
-        questionCorrect++;
     }
 
     IEnumerator RectangleNo()
@@ -1792,9 +1792,9 @@ public class FloorSixEvents : MonoBehaviour
         yield return Wait(2);
         blockOptionSemiCircle.SetActive(true);
         blockSemiCircleYes.SetActive(false);
+        questionCorrect++;
         NextBlock();
         quizCorrect.Play();
-        questionCorrect++;
     }
 
     IEnumerator SemiCircleNo()

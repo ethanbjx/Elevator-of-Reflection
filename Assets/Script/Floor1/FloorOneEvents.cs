@@ -61,8 +61,8 @@ public class FloorOneEvents : MonoBehaviour
     [SerializeField] AudioSource leverCrank;
     [SerializeField] AudioSource suitcaseSlam;
     [SerializeField] AudioSource glassBreakSound;
-    [SerializeField] AudioSource ding;
-    [SerializeField] AudioSource grateSound;
+    [SerializeField] AudioSource grateSoundOpen;
+    [SerializeField] AudioSource grateSoundClose;
     [SerializeField] AudioSource chug;
     [SerializeField] AudioSource lisaScream;
 
@@ -75,7 +75,6 @@ public class FloorOneEvents : MonoBehaviour
     void Start()
     {
         PlayerPrefs.SetInt("LoadState", 2);
-        PlayerPrefs.SetInt("Karma", 0);
         PlayerPrefs.Save();
         Nothing();
         grate.SetActive(true);
@@ -113,7 +112,6 @@ public class FloorOneEvents : MonoBehaviour
         floorText.SetActive(true);
         ChangeName("Elevator");
         ChangeText("Floor 1");
-        ding.Play();
         yield return Wait(2);
         fadeIn.SetActive(false);
         eventPos = 2;
@@ -127,7 +125,7 @@ public class FloorOneEvents : MonoBehaviour
         floorText.SetActive(false);
         grateOpen.SetActive(true);
         grate.SetActive(false);
-        grateSound.Play();
+        grateSoundOpen.Play();
         yield return Wait(5);
         grateOpen.SetActive(false);
         eventPos = 3;
@@ -479,7 +477,7 @@ public class FloorOneEvents : MonoBehaviour
     {
         ChangeText("(Brandon quickly closes the elevator door.)");
         grateClose.SetActive(true);
-        grateSound.Play();
+        grateSoundClose.Play();
         yield return Wait(5);
         fadeIn.SetActive(false);
         eventPos = 32;

@@ -23,30 +23,6 @@ public class FloorEightEvents : MonoBehaviour
     [SerializeField] GameObject lisaWorried;
     [SerializeField] GameObject lisaDistorted;
     [SerializeField] GameObject lisaNuetral;
-    [SerializeField] GameObject emmaShocked;
-    [SerializeField] GameObject emmaCrying;
-    [SerializeField] GameObject emmaSmile;
-    [SerializeField] GameObject emmaFaceless;
-    [SerializeField] GameObject emmaWorried;
-    [SerializeField] GameObject emmaDistorted;
-    [SerializeField] GameObject emmaDistortedJump;
-    [SerializeField] GameObject emmaNuetral;
-    [SerializeField] GameObject emmaMouthless;
-    [SerializeField] GameObject johnnyCrying;
-    [SerializeField] GameObject johnnySmile;
-    [SerializeField] GameObject johnnyFaceless;
-    [SerializeField] GameObject johnnyDistorted;
-    [SerializeField] GameObject johnnyNuetral;
-    [SerializeField] GameObject johnnyMouthless;
-    [SerializeField] GameObject tommyShocked;
-    [SerializeField] GameObject tommyCrying;
-    [SerializeField] GameObject tommySmile;
-    [SerializeField] GameObject tommyFaceless;
-    [SerializeField] GameObject tommyWorried;
-    [SerializeField] GameObject tommyDistorted;
-    [SerializeField] GameObject tommyNuetral;
-    [SerializeField] GameObject tommyMouthless;
-    [SerializeField] GameObject tommyAbused;
     [SerializeField] GameObject brandon;
     [SerializeField] GameObject mainTextObject;
     [SerializeField] GameObject elevator;
@@ -62,16 +38,12 @@ public class FloorEightEvents : MonoBehaviour
     [SerializeField] GameObject bedRoom;
     [SerializeField] GameObject eyeOpen;
     [SerializeField] GameObject eyeClose;
-    [SerializeField] GameObject eyeOpen1;
-    [SerializeField] GameObject eyeOpen2;
-    [SerializeField] GameObject eyeOpen3;
     [SerializeField] GameObject optionA;
     [SerializeField] GameObject optionAText;
     [SerializeField] GameObject optionB;
     [SerializeField] GameObject optionBText;
 
     [SerializeField] AudioSource leverCrank;
-    [SerializeField] AudioSource ding;
     [SerializeField] AudioSource grateSoundClose;
     [SerializeField] AudioSource grateSoundOpen;
 
@@ -83,12 +55,12 @@ public class FloorEightEvents : MonoBehaviour
 
     void Start()
     {
-        PlayerPrefs.SetInt("LoadState", 4);
+        PlayerPrefs.SetInt("LoadState", 9);
         PlayerPrefs.Save();
         Nothing();
         grate.SetActive(true);
         elevator.SetActive(true);
-        bedRoom.SetActive(true);
+        livingRoom.SetActive(true);
         fadeIn.SetActive(true);
 
         StartCoroutine(EventStarter());
@@ -174,7 +146,7 @@ public class FloorEightEvents : MonoBehaviour
     }
 
     IEnumerator Event6()
-   {
+    {
         ChangeExpression(brandon);
         ChangeName("Brandon");
         ChangeText("Lisa?");
@@ -238,7 +210,7 @@ public class FloorEightEvents : MonoBehaviour
 
     IEnumerator Event13()
     {
-         ChangeExpression(lisaSmile);
+        ChangeExpression(lisaSmile);
         ChangeName("Lisa");
         ChangeText("Mhmm.");
         eventPos = 14;
@@ -256,9 +228,9 @@ public class FloorEightEvents : MonoBehaviour
 
     IEnumerator Event15()
     {
-        ChangeExpression(lisaDistored);
+        ChangeExpression(lisaDistorted);
         ChangeName("Lisa");
-        ChangeTextRED("Have you got the message?");
+        ChangeTextRed("Have you got the message?");
         enableNext = false;
         yield return Wait(1);
         redFadeIn.SetActive(true);
@@ -268,7 +240,6 @@ public class FloorEightEvents : MonoBehaviour
         ChangeOptionB("\"Message..?\"");
         eventPos = 0;
         yield break;
-
     }
 
 //Here on out its option A
@@ -294,7 +265,7 @@ public class FloorEightEvents : MonoBehaviour
     {
         ChangeExpression(brandon);
         ChangeName("Brandon");
-        ChangeTextRed(" You... put me through all this suffering.");
+        ChangeTextRed("You... put me through all this suffering.");
         eventPos = 19;
         yield break; 
     }
@@ -348,13 +319,27 @@ public class FloorEightEvents : MonoBehaviour
     IEnumerator Event24()
     {
         eyeClose.SetActive(true);
-        yield ruturn Wait(1);
+        yield return Wait(1);
+        NoText();
         ChangeExpression(lisaSmile);
         eyeClose.SetActive(false);
         eyeOpen.SetActive(true);
-        yield ruturn Wait(1);
+        yield return Wait(1);
         eyeOpen.SetActive(false);
+        eyeClose.SetActive(true);
+        yield return Wait(1);
         ChangeExpression(lisaDistorted);
+        eyeClose.SetActive(false);
+        eyeOpen.SetActive(true);
+        yield return Wait(1);
+        eyeOpen.SetActive(false);
+        eyeClose.SetActive(true);
+        yield return Wait(1);
+        NoCharacters();
+        eyeClose.SetActive(false);
+        eyeOpen.SetActive(true);
+        yield return Wait(1);
+        eyeOpen.SetActive(false);
         ChangeExpression(brandon);
         ChangeName("Brandon");
         ChangeText("Lisa!!! Come back!");
@@ -385,7 +370,7 @@ public class FloorEightEvents : MonoBehaviour
         NoCharacters();
         NoName();
         ChangeText("(The elevator dings behind him. It’s waiting.)");
-        eventPos = 40;
+        eventPos = 38;
         yield break;
     }
 
@@ -395,22 +380,22 @@ public class FloorEightEvents : MonoBehaviour
         ChangeExpression(brandon);
         ChangeName("Brandon");
         ChangeText("...I see.");
-        eventPos = 30
+        eventPos = 30;
         yield break;
     }
 
     IEnumerator Event30()
     {
-         ChangeExpression(lisaNuetral);
+        ChangeExpression(lisaNuetral);
         ChangeName("Lisa");
         ChangeText("The visions, the dreams. Our children have been trying to tell you things. Things you would’ve never noticed yourself.");
-eventPos = 31
-  yield break;
+        eventPos = 31;
+        yield break;
     }
 
     IEnumerator Event31()
     {
-          ChangeExpression(brandon);
+        ChangeExpression(brandon);
         ChangeName("Brandon");
         ChangeText("That was… terrifying. They were acting like.. monsters.");
         eventPos = 32;
@@ -419,7 +404,7 @@ eventPos = 31
 
     IEnumerator Event32()
     {
-      ChangeExpression(lisaNuetral);
+        ChangeExpression(lisaNuetral);
         ChangeName("Lisa");
         ChangeText("Scary isn’t it. Living in constant fear, unsure what may happen next.");
         eventPos = 33;
@@ -448,6 +433,14 @@ eventPos = 31
 
     IEnumerator Event35()
     {
+        eyeClose.SetActive(true);
+        yield return Wait(1);
+        NoText();
+        NoCharacters();
+        eyeClose.SetActive(false);
+        eyeOpen.SetActive(true);
+        yield return Wait(1);
+        eyeOpen.SetActive(false);
         ChangeExpression(brandon);
         ChangeName("Brandon");
         ChangeText("Lisa?");
@@ -456,61 +449,50 @@ eventPos = 31
     }
 
     IEnumerator Event36()
-       {
-       NoCharacters();
-        ChangeName("");
-           ChangeText("The elevator dings behind Brandon. It’s waiting.");
+    {
+        NoCharacters();
+        NoName();
+        ChangeText("The elevator dings behind Brandon. It’s waiting.");
         eventPos = 37;
         yield break;
     }
 
     IEnumerator Event37()
     {
-      ChangeExpression(brandon);
+        ChangeExpression(brandon);
         ChangeName("Brandon");
         ChangeText("Let’s get this over with.");
         eventPos = 38;
         yield break;
     }
 
-
     IEnumerator Event38()
-    {
-       NoCharacters();
-        ChangeName("");
-           ChangeText("Brandon moves to the elevator. (Crank the elevator.");
-        eventPos = 39;
-        yield break;
-    }
-
-
-    IEnumerator Event36()
     {
         elevator.SetActive(true);
         NoCharacters();
         fadeIn.SetActive(true);
         fadeOut.SetActive(false);
         NoName();
-        ChangeText("(As Brandon enters the elevator,  he hears Emma's voice echoing.)");
-        eventPos = 37;
+        ChangeText("(As Brandon enters the elevator)");
+        eventPos = 39;
         yield break;
     }
 
-    IEnumerator Event37()
+    IEnumerator Event39()
     {
-        ChangeName("Emma");
-        ChangeText("Check on Johnny..");
-        grateClose2.SetActive(true);
+        NoName();
+        ChangeText("(Brandon closes the elevator grate.)");
+        grateClose.SetActive(true);
         grateSoundClose.Play();
 
         yield return Wait(5);
 
         fadeIn.SetActive(false);
-        eventPos = 38;
+        eventPos = 40;
         yield break;
     }
 
-    IEnumerator Event38()
+    IEnumerator Event40()
     {
         ChangeText("(Brandon crank the elevator rapidly using lever.)");
         popUpBox.SetActive(true);
@@ -521,27 +503,27 @@ eventPos = 31
 
         lever.SetActive(false);
         popUpBox.SetActive(false);
-        eventPos = 39;
+        eventPos = 41;
         yield break;
     }
 
-    IEnumerator Event39()
+    IEnumerator Event41()
     {
         NoText();
         floorNum.SetActive(true);
         floorText.SetActive(true);
-        eventPos = 40;
+        eventPos = 42;
         yield break;
     }
 
-    IEnumerator Event40()
+    IEnumerator Event42()
     {
         floorText.SetActive(false);
         fadeOut.SetActive(true);
 
         yield return Wait(3);
 
-        SceneManager.LoadScene(6);
+        SceneManager.LoadScene(11);
         yield break;
     }
 
@@ -556,9 +538,9 @@ eventPos = 31
     {
         ChangeExpression(brandon);
         ChangeName("Brandon");
-        ChangeText("Do you have a pea for a brain? Even Johnny could solve this!");
+        ChangeText("Huh?");
         MinusKarma();
-        eventPos = 8;
+        eventPos = 16;
         enableNext = true;
         yield break;
     }
@@ -575,9 +557,9 @@ eventPos = 31
     {
         ChangeExpression(brandon);
         ChangeName("Brandon");
-        ChangeText("This is simple math.");
+        ChangeText("Message...");
         AddKarma();
-        eventPos = 21;
+        eventPos = 29;
         enableNext = true;
         yield break;
     }
@@ -700,7 +682,6 @@ eventPos = 31
         }
         else if (eventPos == 28)
         {
-            StartCoroutine(Event28());
         }
         else if (eventPos == 29)
         {
@@ -749,6 +730,14 @@ eventPos = 31
         else if (eventPos == 40)
         {
             StartCoroutine(Event40());
+        }
+        else if (eventPos == 41)
+        {
+            StartCoroutine(Event41());
+        }
+        else if (eventPos == 42)
+        {
+            StartCoroutine(Event42());
         }
     }
 
@@ -824,15 +813,6 @@ eventPos = 31
         lisaWorried.SetActive(false);
         lisaDistorted.SetActive(false);
         brandon.SetActive(false);
-        emmaShocked.SetActive(false);
-        emmaCrying.SetActive(false);
-        emmaSmile.SetActive(false);
-        emmaFaceless.SetActive(false);
-        emmaWorried.SetActive(false);
-        emmaDistorted.SetActive(false);
-        emmaMouthless.SetActive(false);
-        emmaNuetral.SetActive(false);
-        emmaDistortedJump.SetActive(false);
     }
 
     void NoText()
@@ -876,30 +856,6 @@ eventPos = 31
         lisaWorried.SetActive(false);
         lisaDistorted.SetActive(false);
         lisaNuetral.SetActive(false);
-        emmaShocked.SetActive(false);
-        emmaCrying.SetActive(false);
-        emmaSmile.SetActive(false);
-        emmaFaceless.SetActive(false);
-        emmaWorried.SetActive(false);
-        emmaDistorted.SetActive(false);
-        emmaDistortedJump.SetActive(false);
-        emmaNuetral.SetActive(false);
-        emmaMouthless.SetActive(false);
-        johnnyCrying.SetActive(false);
-        johnnySmile.SetActive(false);
-        johnnyFaceless.SetActive(false);
-        johnnyDistorted.SetActive(false);
-        johnnyNuetral.SetActive(false);
-        johnnyMouthless.SetActive(false);
-        tommyShocked.SetActive(false);
-        tommyCrying.SetActive(false);
-        tommySmile.SetActive(false);
-        tommyFaceless.SetActive(false);
-        tommyWorried.SetActive(false);
-        tommyDistorted.SetActive(false);
-        tommyNuetral.SetActive(false);
-        tommyMouthless.SetActive(false);
-        tommyAbused.SetActive(false);
         brandon.SetActive(false);
         mainTextObject.SetActive(false);
         elevator.SetActive(false);
@@ -919,9 +875,6 @@ eventPos = 31
         bedRoom.SetActive(false);
         eyeOpen.SetActive(false);
         eyeClose.SetActive(false);
-        eyeOpen1.SetActive(false);
-        eyeOpen2.SetActive(false);
-        eyeOpen3.SetActive(false);
     }
 
     IEnumerator Wait(float time)
