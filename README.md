@@ -9,3 +9,5 @@ Coded using unity and C#.
 Go to itch.io to play the game there or download the game at itch.io and extract the zip file and run Elevator of Reflections.exe 
 
 [Game here] (https://kumabeh.itch.io/elevator-of-reflection)
+
+Spent time implementing functions to make coding in text easier and changing characters easier, also made a game quiz system to answer MCQ, debugging a lot of these features and spent time seeing which esprression fits into which scene and which background to use.
