@@ -40,4 +40,6 @@ change expression not working due to missing gameobject or just game object not 
 
 a lot of syntax error
 
+I follow https://youtu.be/G7kfWgQ84ik?is=IaY85gRs4xLqFX2I to understand how unity work and how to code the basics then after that I created my on functions on top of that to make my coding easier all of it is coded by hand with no copy and pasting any outside code and typed by hand word for word for some functions to allow me to fully understand how the code works.
+
 
